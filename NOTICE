@@ -1,0 +1,21 @@
+Gladys Omlet integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It calls the official Omlet Smart Coop API (https://smart.omlet.com/developers/api,
+OpenAPI document at https://smart.omlet.com/developers/api-yaml) with an API key
+the user generates in the Omlet developer console. Omlet is a trademark of
+Omlet Ltd; this integration is not affiliated with nor endorsed by Omlet.
+
+Protocol knowledge
+------------------
+The endpoints, the Bearer key, the device, state, configuration and action
+objects of the coop door, and the webhooks come from the official Omlet
+developer documentation and its OpenAPI document. The fields the document does
+not describe (deviceSerial, connectivity.connected, overdueConnection, the
+Smart Coop Fan and Smart Feeder sections, the extra door states such as
+"openpending") come from the Home Assistant integration "Omlet Smart Coop" by
+s31teg (https://github.com/s31teg/Omlet-Home-Assitant, MIT License). No code
+was copied from it: this integration is an independent JavaScript
+implementation of the same API.

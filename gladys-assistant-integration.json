@@ -1,0 +1,1397 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Omlet",
+  "description": {
+    "en": "Omlet Smart Coop: automatic coop door, coop light, fan and feeder, with scenes and widgets.",
+    "fr": "Omlet Smart Coop : trappe automatique de poulailler, lampe, ventilateur et mangeoire.",
+    "de": "Omlet Smart Coop: automatische Hühnerklappe, Stalllicht, Lüfter und Futterautomat.",
+    "es": "Omlet Smart Coop: puerta automática de gallinero, luz, ventilador y comedero."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-omlet:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["appliances", "leisure"],
+  "keywords": [
+    "omlet",
+    "smart coop",
+    "autodoor",
+    "poulailler",
+    "poules",
+    "chicken coop",
+    "chickens",
+    "Hühnerklappe",
+    "gallinero",
+    "porte automatique"
+  ],
+  "transports": ["cloud"],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-omlet/main/cover.jpg",
+  "webhooks": [
+    {
+      "key": "events",
+      "mode": "fire_and_forget",
+      "label": {
+        "en": "Omlet events (instant updates)",
+        "fr": "Événements Omlet (mises à jour instantanées)",
+        "de": "Omlet-Ereignisse (Sofort-Updates)",
+        "es": "Eventos de Omlet (actualizaciones al instante)"
+      }
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Omlet",
+        "fr": "Omlet",
+        "de": "Omlet",
+        "es": "Omlet"
+      },
+      "description": {
+        "en": "How to connect:\n1. Set up your Omlet devices in the Omlet app.\n2. Open the Omlet developer console and log in with the e-mail and password of the Omlet app.\n3. Under “API Keys”, click “Generate Key” and paste the key below.\n4. In the Discover tab, add your devices.\nOmlet is a cloud service: a command is queued and the device applies it at its next check-in, within 2 to 10 minutes (in the morning when its overnight sleep is on).",
+        "fr": "Pour se connecter :\n1. Installez vos appareils Omlet dans l’application Omlet.\n2. Ouvrez la console développeur Omlet et connectez-vous avec l’e-mail et le mot de passe de l’application Omlet.\n3. Dans « API Keys », cliquez sur « Generate Key » et collez la clé ci-dessous.\n4. Dans l’onglet Découverte, ajoutez vos appareils.\nOmlet est un service cloud : une commande est mise en file d’attente et l’appareil l’applique à sa prochaine connexion, sous 2 à 10 minutes (le matin si sa veille de nuit est active).",
+        "de": "So verbinden Sie sich:\n1. Richten Sie Ihre Omlet-Geräte in der Omlet-App ein.\n2. Öffnen Sie die Omlet-Entwicklerkonsole und melden Sie sich mit E-Mail und Passwort der Omlet-App an.\n3. Klicken Sie unter „API Keys“ auf „Generate Key“ und fügen Sie den Schlüssel unten ein.\n4. Fügen Sie Ihre Geräte im Tab Entdecken hinzu.\nOmlet ist ein Cloud-Dienst: Ein Befehl wird eingereiht und das Gerät führt ihn bei seiner nächsten Verbindung aus, innerhalb von 2 bis 10 Minuten (morgens, wenn die Nachtruhe aktiv ist).",
+        "es": "Para conectarse:\n1. Configure sus dispositivos Omlet en la app Omlet.\n2. Abra la consola de desarrolladores de Omlet e inicie sesión con el correo y la contraseña de la app Omlet.\n3. En «API Keys», pulse «Generate Key» y pegue la clave abajo.\n4. En la pestaña Descubrir, añada sus dispositivos.\nOmlet es un servicio en la nube: un comando se pone en cola y el dispositivo lo aplica en su próxima conexión, en 2 a 10 minutos (por la mañana si su reposo nocturno está activo)."
+      },
+      "links": [
+        {
+          "url": "https://smart.omlet.com/developers",
+          "label": {
+            "en": "Omlet developer console",
+            "fr": "Console développeur Omlet",
+            "de": "Omlet-Entwicklerkonsole",
+            "es": "Consola de desarrolladores de Omlet"
+          }
+        }
+      ]
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "Generated in the Omlet developer console (API Keys → Generate Key). Anyone holding it can open your coop door: it is sent to Omlet only.",
+        "fr": "Générée dans la console développeur Omlet (API Keys → Generate Key). Quiconque la détient peut ouvrir votre trappe : elle n'est envoyée qu'à Omlet.",
+        "de": "In der Omlet-Entwicklerkonsole erzeugt (API Keys → Generate Key). Wer ihn hat, kann Ihre Klappe öffnen: Er wird nur an Omlet gesendet.",
+        "es": "Generada en la consola de desarrolladores de Omlet (API Keys → Generate Key). Quien la tenga puede abrir su puerta: solo se envía a Omlet."
+      },
+      "placeholder": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      }
+    },
+    {
+      "key": "refresh_minutes",
+      "type": "select",
+      "default": "5",
+      "label": {
+        "en": "Reading interval",
+        "fr": "Intervalle de relevé",
+        "de": "Abfrageintervall",
+        "es": "Intervalo de lectura"
+      },
+      "description": {
+        "en": "One request reads every device. The devices themselves check in every 2 to 10 minutes: reading more often rarely helps.",
+        "fr": "Une requête relève tous les appareils. Les appareils eux-mêmes se connectent toutes les 2 à 10 minutes : relever plus souvent aide rarement.",
+        "de": "Eine Anfrage liest alle Geräte. Die Geräte melden sich selbst alle 2 bis 10 Minuten: Häufigeres Abfragen bringt selten etwas.",
+        "es": "Una petición lee todos los dispositivos. Los dispositivos se conectan cada 2 a 10 minutos: leer más a menudo rara vez ayuda."
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "en": "Every 1 min",
+            "fr": "Toutes les 1 min",
+            "de": "Alle 1 Min.",
+            "es": "Cada 1 min"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "Every 2 min",
+            "fr": "Toutes les 2 min",
+            "de": "Alle 2 Min.",
+            "es": "Cada 2 min"
+          }
+        },
+        {
+          "value": "5",
+          "label": {
+            "en": "Every 5 min",
+            "fr": "Toutes les 5 min",
+            "de": "Alle 5 Min.",
+            "es": "Cada 5 min"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "Every 10 min",
+            "fr": "Toutes les 10 min",
+            "de": "Alle 10 Min.",
+            "es": "Cada 10 min"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "Every 15 min",
+            "fr": "Toutes les 15 min",
+            "de": "Alle 15 Min.",
+            "es": "Cada 15 min"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 99,
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle niedrige Batterie (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The “battery low” scene trigger fires when a battery goes below it.",
+        "fr": "Le déclencheur de scène « batterie faible » se déclenche quand une batterie passe en dessous.",
+        "de": "Der Szenenauslöser „Batterie niedrig“ löst aus, wenn eine Batterie darunter fällt.",
+        "es": "El disparador de escena «batería baja» se activa cuando una batería baja de este valor."
+      }
+    },
+    {
+      "key": "feed_low",
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 99,
+      "label": {
+        "en": "Low feed threshold (%)",
+        "fr": "Seuil de nourriture faible (%)",
+        "de": "Schwelle niedriger Futterstand (%)",
+        "es": "Umbral de pienso bajo (%)"
+      },
+      "description": {
+        "en": "The “feed low” scene trigger of the feeder fires when the feed level goes below it.",
+        "fr": "Le déclencheur de scène « nourriture faible » de la mangeoire se déclenche quand le niveau passe en dessous.",
+        "de": "Der Szenenauslöser „Futter niedrig“ des Futterautomaten löst aus, wenn der Futterstand darunter fällt.",
+        "es": "El disparador de escena «pienso bajo» del comedero se activa cuando el nivel baja de este valor."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the device texts",
+        "fr": "Langue des textes des appareils",
+        "de": "Sprache der Gerätetexte",
+        "es": "Idioma de los textos de los dispositivos"
+      },
+      "description": {
+        "en": "Feature names and door states. Automatic: the language of the dashboard.",
+        "fr": "Noms des fonctionnalités et états de la trappe. Automatique : la langue du tableau de bord.",
+        "de": "Funktionsnamen und Klappenstatus. Automatisch: die Sprache des Dashboards.",
+        "es": "Nombres de las funciones y estados de la puerta. Automático: el idioma del panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
+    },
+    {
+      "key": "webhook_help",
+      "type": "section",
+      "label": {
+        "en": "Instant updates (optional, Gladys Plus)",
+        "fr": "Mises à jour instantanées (facultatif, Gladys Plus)",
+        "de": "Sofort-Updates (optional, Gladys Plus)",
+        "es": "Actualizaciones al instante (opcional, Gladys Plus)"
+      },
+      "description": {
+        "en": "Without it, Gladys sees a change at the next reading. With Gladys Plus: save your Gladys Plus Open API key in the “Gladys Plus webhooks” block below, copy the URL shown there, then in the Omlet developer console open “Manage Webhooks” → “Create”, paste the URL, pick the events (door state, fault…) and type any token. The events only trigger an early reading: the integration never trusts their content.",
+        "fr": "Sans elles, Gladys voit un changement au relevé suivant. Avec Gladys Plus : enregistrez votre clé Open API Gladys Plus dans le bloc « Webhooks Gladys Plus » ci-dessous, copiez l’URL qui y est affichée, puis dans la console développeur Omlet ouvrez « Manage Webhooks » → « Create », collez l’URL, choisissez les événements (état de la trappe, défaut…) et saisissez un jeton quelconque. Les événements ne font qu’avancer le relevé : l’intégration ne se fie jamais à leur contenu.",
+        "de": "Ohne sie sieht Gladys eine Änderung bei der nächsten Abfrage. Mit Gladys Plus: Speichern Sie Ihren Gladys-Plus-Open-API-Schlüssel im Block „Gladys-Plus-Webhooks“ unten, kopieren Sie die dort angezeigte URL, öffnen Sie dann in der Omlet-Entwicklerkonsole „Manage Webhooks“ → „Create“, fügen Sie die URL ein, wählen Sie die Ereignisse (Klappenstatus, Fehler…) und geben Sie ein beliebiges Token ein. Die Ereignisse lösen nur eine frühere Abfrage aus: Die Integration vertraut nie ihrem Inhalt.",
+        "es": "Sin ellas, Gladys ve un cambio en la siguiente lectura. Con Gladys Plus: guarde su clave Open API de Gladys Plus en el bloque «Webhooks de Gladys Plus» de abajo, copie la URL que aparece allí y, en la consola de desarrolladores de Omlet, abra «Manage Webhooks» → «Create», pegue la URL, elija los eventos (estado de la puerta, fallo…) y escriba un token cualquiera. Los eventos solo adelantan la lectura: la integración nunca se fía de su contenido."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Checks the API key, reads every device now and lists them.",
+        "fr": "Vérifie la clé d'API, relève tous les appareils et les liste.",
+        "de": "Prüft den API-Schlüssel, liest alle Geräte jetzt und listet sie auf.",
+        "es": "Comprueba la clave de API, lee todos los dispositivos ahora y los lista."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "coop",
+      "icon": "home",
+      "label": {
+        "en": "Chicken coop",
+        "fr": "Poulailler",
+        "de": "Hühnerstall",
+        "es": "Gallinero"
+      },
+      "description": {
+        "en": "Each Omlet device: door, last move, battery, schedule; open and close.",
+        "fr": "Chaque appareil Omlet : trappe, dernier mouvement, batterie, horaires ; ouvrir, fermer.",
+        "de": "Jedes Omlet-Gerät: Klappe, letzte Bewegung, Batterie, Zeitplan; öffnen, schließen.",
+        "es": "Cada dispositivo Omlet: puerta, último movimiento, batería, horario; abrir, cerrar."
+      },
+      "settings": [
+        {
+          "key": "devices",
+          "type": "multi_select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet devices",
+            "fr": "Appareils Omlet",
+            "de": "Omlet-Geräte",
+            "es": "Dispositivos Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        }
+      ],
+      "action_timeout_seconds": 60
+    },
+    {
+      "key": "status",
+      "icon": "cloud",
+      "label": {
+        "en": "Omlet",
+        "fr": "Omlet",
+        "de": "Omlet",
+        "es": "Omlet"
+      },
+      "description": {
+        "en": "Connection to the Omlet API, doors open, lowest battery, instant updates.",
+        "fr": "Connexion à l'API Omlet, trappes ouvertes, batterie la plus basse, mises à jour instantanées.",
+        "de": "Verbindung zur Omlet-API, offene Klappen, niedrigste Batterie, Sofort-Updates.",
+        "es": "Conexión a la API Omlet, puertas abiertas, batería más baja, actualizaciones al instante."
+      },
+      "action_timeout_seconds": 60
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "door_opened",
+      "label": {
+        "en": "A coop door opens",
+        "fr": "Une trappe s'ouvre",
+        "de": "Eine Hühnerklappe öffnet sich",
+        "es": "Se abre una puerta del gallinero"
+      },
+      "description": {
+        "en": "Opened by its light or time schedule, in the Omlet app or on the control panel (never by Gladys itself), seen at the next reading.",
+        "fr": "Ouverte par ses horaires (lumière ou heure), dans l'application Omlet ou sur le boîtier (jamais par Gladys elle-même), vue au relevé suivant.",
+        "de": "Durch ihren Zeitplan (Licht oder Uhrzeit), in der Omlet-App oder am Bedienteil geöffnet (nie von Gladys selbst), bei der nächsten Abfrage erkannt.",
+        "es": "Abierta por su horario (luz u hora), en la app Omlet o en el panel (nunca por Gladys), vista en la siguiente lectura."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        },
+        {
+          "key": "part",
+          "type": "select",
+          "label": {
+            "en": "Part",
+            "fr": "Élément",
+            "de": "Teil",
+            "es": "Elemento"
+          },
+          "description": {
+            "en": "Empty: the coop door and the feeder.",
+            "fr": "Vide : la trappe et la mangeoire.",
+            "de": "Leer: Klappe und Futterautomat.",
+            "es": "Vacío: la puerta y el comedero."
+          },
+          "options": [
+            {
+              "value": "door",
+              "label": {
+                "en": "Coop door",
+                "fr": "Trappe",
+                "de": "Hühnerklappe",
+                "es": "Puerta"
+              }
+            },
+            {
+              "value": "feeder",
+              "label": {
+                "en": "Feeder",
+                "fr": "Mangeoire",
+                "de": "Futterautomat",
+                "es": "Comedero"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "part",
+          "type": "string",
+          "label": {
+            "en": "Part (door, feeder)",
+            "fr": "Élément (door, feeder)",
+            "de": "Teil (door, feeder)",
+            "es": "Elemento (door, feeder)"
+          }
+        },
+        {
+          "key": "light_level",
+          "type": "number",
+          "label": {
+            "en": "Light level (0-100)",
+            "fr": "Luminosité (0-100)",
+            "de": "Helligkeit (0-100)",
+            "es": "Luminosidad (0-100)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "door_closed",
+      "label": {
+        "en": "A coop door closes",
+        "fr": "Une trappe se ferme",
+        "de": "Eine Hühnerklappe schließt sich",
+        "es": "Se cierra una puerta del gallinero"
+      },
+      "description": {
+        "en": "Closed by its light or time schedule, in the Omlet app or on the control panel (never by Gladys itself), seen at the next reading.",
+        "fr": "Fermée par ses horaires (lumière ou heure), dans l'application Omlet ou sur le boîtier (jamais par Gladys elle-même), vue au relevé suivant.",
+        "de": "Durch ihren Zeitplan (Licht oder Uhrzeit), in der Omlet-App oder am Bedienteil geschlossen (nie von Gladys selbst), bei der nächsten Abfrage erkannt.",
+        "es": "Cerrada por su horario (luz u hora), en la app Omlet o en el panel (nunca por Gladys), vista en la siguiente lectura."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        },
+        {
+          "key": "part",
+          "type": "select",
+          "label": {
+            "en": "Part",
+            "fr": "Élément",
+            "de": "Teil",
+            "es": "Elemento"
+          },
+          "description": {
+            "en": "Empty: the coop door and the feeder.",
+            "fr": "Vide : la trappe et la mangeoire.",
+            "de": "Leer: Klappe und Futterautomat.",
+            "es": "Vacío: la puerta y el comedero."
+          },
+          "options": [
+            {
+              "value": "door",
+              "label": {
+                "en": "Coop door",
+                "fr": "Trappe",
+                "de": "Hühnerklappe",
+                "es": "Puerta"
+              }
+            },
+            {
+              "value": "feeder",
+              "label": {
+                "en": "Feeder",
+                "fr": "Mangeoire",
+                "de": "Futterautomat",
+                "es": "Comedero"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "part",
+          "type": "string",
+          "label": {
+            "en": "Part (door, feeder)",
+            "fr": "Élément (door, feeder)",
+            "de": "Teil (door, feeder)",
+            "es": "Elemento (door, feeder)"
+          }
+        },
+        {
+          "key": "light_level",
+          "type": "number",
+          "label": {
+            "en": "Light level (0-100)",
+            "fr": "Luminosité (0-100)",
+            "de": "Helligkeit (0-100)",
+            "es": "Luminosidad (0-100)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "door_fault",
+      "label": {
+        "en": "A coop door reports a fault",
+        "fr": "Une trappe signale un défaut",
+        "de": "Eine Hühnerklappe meldet einen Fehler",
+        "es": "Una puerta del gallinero indica un fallo"
+      },
+      "description": {
+        "en": "Blocked, obstacle while closing, wiring… The door may have stayed open: check the coop.",
+        "fr": "Bloquée, obstacle à la fermeture, câblage… La trappe est peut-être restée ouverte : vérifiez le poulailler.",
+        "de": "Blockiert, Hindernis beim Schließen, Verkabelung… Die Klappe ist evtl. offen geblieben: Stall prüfen.",
+        "es": "Bloqueada, obstáculo al cerrar, cableado… La puerta puede haber quedado abierta: revise el gallinero."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        },
+        {
+          "key": "part",
+          "type": "select",
+          "label": {
+            "en": "Part",
+            "fr": "Élément",
+            "de": "Teil",
+            "es": "Elemento"
+          },
+          "description": {
+            "en": "Empty: the coop door and the feeder.",
+            "fr": "Vide : la trappe et la mangeoire.",
+            "de": "Leer: Klappe und Futterautomat.",
+            "es": "Vacío: la puerta y el comedero."
+          },
+          "options": [
+            {
+              "value": "door",
+              "label": {
+                "en": "Coop door",
+                "fr": "Trappe",
+                "de": "Hühnerklappe",
+                "es": "Puerta"
+              }
+            },
+            {
+              "value": "feeder",
+              "label": {
+                "en": "Feeder",
+                "fr": "Mangeoire",
+                "de": "Futterautomat",
+                "es": "Comedero"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "part",
+          "type": "string",
+          "label": {
+            "en": "Part (door, feeder)",
+            "fr": "Élément (door, feeder)",
+            "de": "Teil (door, feeder)",
+            "es": "Elemento (door, feeder)"
+          }
+        },
+        {
+          "key": "fault",
+          "type": "string",
+          "label": {
+            "en": "Fault (blocked, crush, wiring, general)",
+            "fr": "Défaut (blocked, crush, wiring, general)",
+            "de": "Fehler (blocked, crush, wiring, general)",
+            "es": "Fallo (blocked, crush, wiring, general)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "An Omlet battery is low",
+        "fr": "Une batterie Omlet est faible",
+        "de": "Eine Omlet-Batterie ist schwach",
+        "es": "Una batería Omlet está baja"
+      },
+      "description": {
+        "en": "The battery goes below the threshold of the configuration (20 % by default).",
+        "fr": "La batterie passe sous le seuil de la configuration (20 % par défaut).",
+        "de": "Die Batterie fällt unter die Schwelle der Konfiguration (standardmäßig 20 %).",
+        "es": "La batería baja del umbral de la configuración (20 % por defecto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "feed_low",
+      "label": {
+        "en": "The feed of a feeder is low",
+        "fr": "La mangeoire est presque vide",
+        "de": "Der Futterautomat ist fast leer",
+        "es": "El comedero está casi vacío"
+      },
+      "description": {
+        "en": "The feed level goes below the threshold of the configuration (20 % by default).",
+        "fr": "Le niveau de nourriture passe sous le seuil de la configuration (20 % par défaut).",
+        "de": "Der Futterstand fällt unter die Schwelle der Konfiguration (standardmäßig 20 %).",
+        "es": "El nivel de pienso baja del umbral de la configuración (20 % por defecto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "feed_level",
+          "type": "number",
+          "label": {
+            "en": "Feed level (%)",
+            "fr": "Niveau de nourriture (%)",
+            "de": "Futterstand (%)",
+            "es": "Nivel de pienso (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_offline",
+      "label": {
+        "en": "An Omlet device goes offline",
+        "fr": "Un appareil Omlet se déconnecte",
+        "de": "Ein Omlet-Gerät geht offline",
+        "es": "Un dispositivo Omlet se desconecta"
+      },
+      "description": {
+        "en": "It no longer checks in with the Omlet cloud (Wi-Fi, battery, overnight sleep).",
+        "fr": "Il ne se connecte plus au cloud Omlet (Wi-Fi, batterie, veille de nuit).",
+        "de": "Es meldet sich nicht mehr bei der Omlet-Cloud (WLAN, Batterie, Nachtruhe).",
+        "es": "Ya no se conecta a la nube Omlet (Wi-Fi, batería, reposo nocturno)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_online",
+      "label": {
+        "en": "An Omlet device is back online",
+        "fr": "Un appareil Omlet se reconnecte",
+        "de": "Ein Omlet-Gerät ist wieder online",
+        "es": "Un dispositivo Omlet vuelve a conectarse"
+      },
+      "description": {
+        "en": "It checks in with the Omlet cloud again.",
+        "fr": "Il se connecte de nouveau au cloud Omlet.",
+        "de": "Es meldet sich wieder bei der Omlet-Cloud.",
+        "es": "Vuelve a conectarse a la nube Omlet."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          },
+          "description": {
+            "en": "Empty: every Omlet device.",
+            "fr": "Vide : tous les appareils Omlet.",
+            "de": "Leer: alle Omlet-Geräte.",
+            "es": "Vacío: todos los dispositivos Omlet."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device (external id)",
+            "fr": "Appareil (identifiant externe)",
+            "de": "Gerät (externe ID)",
+            "es": "Dispositivo (id externo)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "run_action",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Run an Omlet action",
+        "fr": "Lancer une action Omlet",
+        "de": "Omlet-Aktion ausführen",
+        "es": "Ejecutar una acción Omlet"
+      },
+      "description": {
+        "en": "Queued by the Omlet cloud, applied at the next check-in of the device (2 to 10 minutes).",
+        "fr": "Mise en file par le cloud Omlet, appliquée à la prochaine connexion de l'appareil (2 à 10 minutes).",
+        "de": "Von der Omlet-Cloud eingereiht, bei der nächsten Verbindung des Geräts ausgeführt (2 bis 10 Minuten).",
+        "es": "Puesta en cola por la nube Omlet, aplicada en la próxima conexión del dispositivo (2 a 10 minutos)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          }
+        },
+        {
+          "key": "action",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          },
+          "options": [
+            {
+              "value": "open",
+              "label": {
+                "en": "Open the door",
+                "fr": "Ouvrir la trappe",
+                "de": "Klappe öffnen",
+                "es": "Abrir la puerta"
+              }
+            },
+            {
+              "value": "close",
+              "label": {
+                "en": "Close the door",
+                "fr": "Fermer la trappe",
+                "de": "Klappe schließen",
+                "es": "Cerrar la puerta"
+              }
+            },
+            {
+              "value": "stop",
+              "label": {
+                "en": "Stop the door",
+                "fr": "Arrêter la trappe",
+                "de": "Klappe stoppen",
+                "es": "Detener la puerta"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "Turn the light or fan on",
+                "fr": "Allumer la lampe ou le ventilateur",
+                "de": "Licht oder Lüfter einschalten",
+                "es": "Encender la luz o el ventilador"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Turn the light or fan off",
+                "fr": "Éteindre la lampe ou le ventilateur",
+                "de": "Licht oder Lüfter ausschalten",
+                "es": "Apagar la luz o el ventilador"
+              }
+            },
+            {
+              "value": "boost",
+              "label": {
+                "en": "Fan boost",
+                "fr": "Boost du ventilateur",
+                "de": "Lüfter-Boost",
+                "es": "Impulso del ventilador"
+              }
+            },
+            {
+              "value": "calibrate",
+              "label": {
+                "en": "Calibrate the door",
+                "fr": "Calibrer la trappe",
+                "de": "Klappe kalibrieren",
+                "es": "Calibrar la puerta"
+              }
+            },
+            {
+              "value": "restart",
+              "label": {
+                "en": "Restart the device",
+                "fr": "Redémarrer l'appareil",
+                "de": "Gerät neu starten",
+                "es": "Reiniciar el dispositivo"
+              }
+            },
+            {
+              "value": "detect",
+              "label": {
+                "en": "Detect the coop light",
+                "fr": "Détecter la lampe",
+                "de": "Stalllicht erkennen",
+                "es": "Detectar la luz"
+              }
+            },
+            {
+              "value": "firmware_update",
+              "label": {
+                "en": "Check for a firmware update",
+                "fr": "Chercher une mise à jour",
+                "de": "Nach Firmware-Update suchen",
+                "es": "Buscar una actualización"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "action",
+          "type": "string",
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_schedule",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Change the door schedule",
+        "fr": "Modifier les horaires de la trappe",
+        "de": "Zeitplan der Klappe ändern",
+        "es": "Cambiar el horario de la puerta"
+      },
+      "description": {
+        "en": "Stored on the door itself (it keeps working without Internet), applied at its next check-in. Empty fields stay unchanged.",
+        "fr": "Enregistrés dans la trappe elle-même (ils marchent sans Internet), appliqués à sa prochaine connexion. Les champs vides restent inchangés.",
+        "de": "Auf der Klappe selbst gespeichert (funktioniert ohne Internet), bei der nächsten Verbindung übernommen. Leere Felder bleiben unverändert.",
+        "es": "Se guarda en la propia puerta (funciona sin Internet) y se aplica en su próxima conexión. Los campos vacíos no cambian."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Omlet device",
+            "fr": "Appareil Omlet",
+            "de": "Omlet-Gerät",
+            "es": "Dispositivo Omlet"
+          }
+        },
+        {
+          "key": "open_mode",
+          "type": "select",
+          "default": "keep",
+          "label": {
+            "en": "Opening mode",
+            "fr": "Mode d'ouverture",
+            "de": "Öffnungsmodus",
+            "es": "Modo de apertura"
+          },
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Unchanged",
+                "fr": "Inchangé",
+                "de": "Unverändert",
+                "es": "Sin cambios"
+              }
+            },
+            {
+              "value": "light",
+              "label": {
+                "en": "Light sensor",
+                "fr": "Capteur de lumière",
+                "de": "Lichtsensor",
+                "es": "Sensor de luz"
+              }
+            },
+            {
+              "value": "time",
+              "label": {
+                "en": "Set time",
+                "fr": "Heure fixe",
+                "de": "Feste Uhrzeit",
+                "es": "Hora fija"
+              }
+            },
+            {
+              "value": "manual",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            }
+          ]
+        },
+        {
+          "key": "open_time",
+          "type": "string",
+          "label": {
+            "en": "Opening time (HH:MM)",
+            "fr": "Heure d'ouverture (HH:MM)",
+            "de": "Öffnungszeit (HH:MM)",
+            "es": "Hora de apertura (HH:MM)"
+          },
+          "description": {
+            "en": "Time mode: the time. Light mode: the latest time.",
+            "fr": "Mode heure : l'heure. Mode lumière : l'heure au plus tard.",
+            "de": "Zeitmodus: die Uhrzeit. Lichtmodus: spätestens um.",
+            "es": "Modo hora: la hora. Modo luz: la hora límite."
+          }
+        },
+        {
+          "key": "close_mode",
+          "type": "select",
+          "default": "keep",
+          "label": {
+            "en": "Closing mode",
+            "fr": "Mode de fermeture",
+            "de": "Schließmodus",
+            "es": "Modo de cierre"
+          },
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Unchanged",
+                "fr": "Inchangé",
+                "de": "Unverändert",
+                "es": "Sin cambios"
+              }
+            },
+            {
+              "value": "light",
+              "label": {
+                "en": "Light sensor",
+                "fr": "Capteur de lumière",
+                "de": "Lichtsensor",
+                "es": "Sensor de luz"
+              }
+            },
+            {
+              "value": "time",
+              "label": {
+                "en": "Set time",
+                "fr": "Heure fixe",
+                "de": "Feste Uhrzeit",
+                "es": "Hora fija"
+              }
+            },
+            {
+              "value": "manual",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            }
+          ]
+        },
+        {
+          "key": "close_time",
+          "type": "string",
+          "label": {
+            "en": "Closing time (HH:MM)",
+            "fr": "Heure de fermeture (HH:MM)",
+            "de": "Schließzeit (HH:MM)",
+            "es": "Hora de cierre (HH:MM)"
+          },
+          "description": {
+            "en": "Time mode: the time. Light mode: the latest time.",
+            "fr": "Mode heure : l'heure. Mode lumière : l'heure au plus tard.",
+            "de": "Zeitmodus: die Uhrzeit. Lichtmodus: spätestens um.",
+            "es": "Modo hora: la hora. Modo luz: la hora límite."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "open_mode",
+          "type": "string",
+          "label": {
+            "en": "Opening mode",
+            "fr": "Mode d'ouverture",
+            "de": "Öffnungsmodus",
+            "es": "Modo de apertura"
+          }
+        },
+        {
+          "key": "open_time",
+          "type": "string",
+          "label": {
+            "en": "Opening time",
+            "fr": "Heure d'ouverture",
+            "de": "Öffnungszeit",
+            "es": "Hora de apertura"
+          }
+        },
+        {
+          "key": "close_mode",
+          "type": "string",
+          "label": {
+            "en": "Closing mode",
+            "fr": "Mode de fermeture",
+            "de": "Schließmodus",
+            "es": "Modo de cierre"
+          }
+        },
+        {
+          "key": "close_time",
+          "type": "string",
+          "label": {
+            "en": "Closing time",
+            "fr": "Heure de fermeture",
+            "de": "Schließzeit",
+            "es": "Hora de cierre"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Read the Omlet devices now",
+        "fr": "Relever les appareils Omlet",
+        "de": "Omlet-Geräte jetzt abfragen",
+        "es": "Leer los dispositivos Omlet ahora"
+      },
+      "description": {
+        "en": "Reads every device now instead of waiting for the next reading.",
+        "fr": "Relève tous les appareils maintenant au lieu d'attendre le prochain relevé.",
+        "de": "Liest alle Geräte jetzt, statt auf die nächste Abfrage zu warten.",
+        "es": "Lee todos los dispositivos ahora en lugar de esperar a la siguiente lectura."
+      },
+      "outputs": [
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices",
+            "fr": "Appareils",
+            "de": "Geräte",
+            "es": "Dispositivos"
+          }
+        },
+        {
+          "key": "doors_open",
+          "type": "number",
+          "label": {
+            "en": "Doors open",
+            "fr": "Trappes ouvertes",
+            "de": "Offene Klappen",
+            "es": "Puertas abiertas"
+          }
+        },
+        {
+          "key": "lowest_battery",
+          "type": "number",
+          "label": {
+            "en": "Lowest battery (%, -1: none)",
+            "fr": "Batterie la plus basse (%, -1 : aucune)",
+            "de": "Niedrigste Batterie (%, -1: keine)",
+            "es": "Batería más baja (%, -1: ninguna)"
+          }
+        }
+      ]
+    }
+  ]
+}

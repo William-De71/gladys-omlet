@@ -1,0 +1,608 @@
+{
+  "devices": {
+    "door": {
+      "external_id": "ext:test-integration:device:OMSD-000123",
+      "should_poll": false,
+      "params": ["OMLET_DEVICE_TYPE", "OMLET_FIRMWARE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door",
+          "category": "shutter",
+          "type": "state",
+          "min": -1,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_closed",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_state",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_fault",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:light_level",
+          "category": "light-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:light",
+          "category": "light",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:battery",
+          "category": "battery",
+          "type": "integer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "door_without_light": {
+      "external_id": "ext:test-integration:device:OMSD-000123",
+      "should_poll": false,
+      "params": ["OMLET_DEVICE_TYPE", "OMLET_FIRMWARE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door",
+          "category": "shutter",
+          "type": "state",
+          "min": -1,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_closed",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_state",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:door_fault",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:light_level",
+          "category": "light-sensor",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSD-000123:battery",
+          "category": "battery",
+          "type": "integer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "fan": {
+      "external_id": "ext:test-integration:device:OMSF-000456",
+      "should_poll": false,
+      "params": ["OMLET_DEVICE_TYPE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:device:OMSF-000456:fan",
+          "category": "switch",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSF-000456:temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -40,
+          "max": 80,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSF-000456:humidity",
+          "category": "humidity-sensor",
+          "type": "decimal",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSF-000456:battery",
+          "category": "battery",
+          "type": "integer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "feeder": {
+      "external_id": "ext:test-integration:device:OMSN-000789",
+      "should_poll": false,
+      "params": ["OMLET_DEVICE_TYPE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:device:OMSN-000789:feeder",
+          "category": "shutter",
+          "type": "state",
+          "min": -1,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSN-000789:feeder_closed",
+          "category": "opening-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSN-000789:feed_level",
+          "category": "level-sensor",
+          "type": "liquid-level-percent",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSN-000789:feeder_fault",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:OMSN-000789:battery",
+          "category": "battery",
+          "type": "integer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "api_key",
+        "type": "secret"
+      },
+      {
+        "key": "refresh_minutes",
+        "type": "select"
+      },
+      {
+        "key": "battery_low",
+        "type": "number"
+      },
+      {
+        "key": "feed_low",
+        "type": "number"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      },
+      {
+        "key": "webhook_help",
+        "type": "section"
+      }
+    ],
+    "config_options": {
+      "refresh_minutes": ["1", "2", "5", "10", "15"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "coop",
+        "settings": ["devices"]
+      },
+      {
+        "key": "status",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["open_all", "close_all", "refresh"],
+    "webhooks": ["events"],
+    "scene_triggers": [
+      {
+        "key": "door_opened",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "part",
+            "options": ["door", "feeder"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          },
+          {
+            "key": "part",
+            "type": "string"
+          },
+          {
+            "key": "light_level",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "door_closed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "part",
+            "options": ["door", "feeder"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          },
+          {
+            "key": "part",
+            "type": "string"
+          },
+          {
+            "key": "light_level",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "door_fault",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "part",
+            "options": ["door", "feeder"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          },
+          {
+            "key": "part",
+            "type": "string"
+          },
+          {
+            "key": "fault",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "battery_low",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "feed_low",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          },
+          {
+            "key": "feed_level",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "device_offline",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "device_online",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "battery",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "run_action",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "action",
+            "options": [
+              "open",
+              "close",
+              "stop",
+              "on",
+              "off",
+              "boost",
+              "calibrate",
+              "restart",
+              "detect",
+              "firmware_update"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "action",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "set_schedule",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "open_mode",
+            "options": ["keep", "light", "time", "manual"]
+          },
+          {
+            "key": "open_time",
+            "options": []
+          },
+          {
+            "key": "close_mode",
+            "options": ["keep", "light", "time", "manual"]
+          },
+          {
+            "key": "close_time",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "open_mode",
+            "type": "string"
+          },
+          {
+            "key": "open_time",
+            "type": "string"
+          },
+          {
+            "key": "close_mode",
+            "type": "string"
+          },
+          {
+            "key": "close_time",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "refresh",
+        "fields": [],
+        "outputs": [
+          {
+            "key": "devices",
+            "type": "number"
+          },
+          {
+            "key": "doors_open",
+            "type": "number"
+          },
+          {
+            "key": "lowest_battery",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  }
+}
